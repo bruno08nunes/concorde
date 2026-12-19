@@ -34,13 +34,13 @@ export default function CallVideo({
     }, [stream]);
 
     return (
-        <div className="max-w-100 relative">
+        <div className="max-w-130 relative w-full bg-black">
             <video
                 ref={videoRef}
                 autoPlay
                 playsInline
                 muted={isLocal || muted}
-                className="w-full"
+                className="w-full aspect-video"
             />
             {!isCameraEnabled && (
                 <div className="flex items-center justify-center absolute inset-0 bg-slate-700">

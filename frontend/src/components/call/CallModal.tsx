@@ -1,4 +1,4 @@
-import { Mic, MicOff, PhoneOff, Video, VideoOff } from "lucide-react";
+import { Mic, MicOff, PhoneOff, ScreenShare, ScreenShareOff, Video, VideoOff } from "lucide-react";
 import { useWebRTCContext } from "../../contexts/WebRTCContext";
 import CallVideo from "./CallVideo";
 import CallButton from "./CallButton";
@@ -13,6 +13,7 @@ export default function CallModal() {
         endCall,
         localStream,
         remoteStream,
+        screenStream,
 
         otherUserData,
 
@@ -23,6 +24,9 @@ export default function CallModal() {
         isCameraEnabled,
         isRemoteCameraEnabled,
         toggleCamera,
+
+        isScreenSharing,
+        toggleScreenShare
     } = useWebRTCContext();
 
     const { user: userData } = useAuthStore();
@@ -49,6 +53,8 @@ export default function CallModal() {
         audioRef.current.play();
     }, [callStatus]);
 
+    console.log(isRemoteCameraEnabled);
+
     return (
         <div
             className={
@@ -70,11 +76,11 @@ export default function CallModal() {
                             isCameraEnabled={isRemoteCameraEnabled}
                         />
                         <CallVideo
-                            stream={localStream}
+                            stream={isScreenSharing ? screenStream : localStream}
                             muted={isMuted}
                             isLocal
                             user={{ username: userData?.username ?? "Você" }}
-                            isCameraEnabled={isCameraEnabled}
+                            isCameraEnabled={isScreenSharing ||  isCameraEnabled}
                         />
                     </div>
 
@@ -85,6 +91,13 @@ export default function CallModal() {
                                 activeElement={<Mic />}
                                 inactiveElement={<MicOff />}
                                 isActive={!isMuted}
+                            />
+                            <span className="border"></span>
+                            <CallButton
+                                onClick={toggleScreenShare}
+                                activeElement={<ScreenShareOff />}
+                                inactiveElement={<ScreenShare />}
+                                isActive={isScreenSharing}
                             />
                             <span className="border"></span>
                             <CallButton

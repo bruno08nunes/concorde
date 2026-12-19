@@ -44,4 +44,8 @@ export function registerCallEvents(io: Server, socket: Socket) {
     socket.on("call:camera", ({ receiverId, enabled }) => {
         io.to(`user:${receiverId}`).emit("call:camera", { enabled });
     });
+
+    socket.on("call:screen-share", ({ receiverId, enabled }) => {
+        io.to(`user:${receiverId}`).emit("call:screen-share", { enabled });
+    });
 }

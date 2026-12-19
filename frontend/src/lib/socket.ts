@@ -123,3 +123,13 @@ export function emitCamera({
 }) {
     socket.emit("call:camera", { receiverId, enabled });
 }
+
+export function emitScreenShare({
+    enabled,
+    receiverId,
+}: {
+    enabled: boolean;
+    receiverId: number;
+}) {
+    socket.emit("call:screen-share", { enabled, receiverId });
+}
