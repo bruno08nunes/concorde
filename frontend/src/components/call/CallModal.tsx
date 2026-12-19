@@ -26,6 +26,7 @@ export default function CallModal() {
         toggleCamera,
 
         isScreenSharing,
+        isRemoteScreenSharing,
         toggleScreenShare
     } = useWebRTCContext();
 
@@ -73,7 +74,7 @@ export default function CallModal() {
                             stream={remoteStream}
                             muted={isRemoteMuted}
                             user={{ username: otherUserData?.username ?? "" }}
-                            isCameraEnabled={isRemoteCameraEnabled}
+                            isCameraEnabled={isRemoteCameraEnabled || isRemoteScreenSharing}
                         />
                         <CallVideo
                             stream={isScreenSharing ? screenStream : localStream}
