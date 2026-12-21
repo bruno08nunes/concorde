@@ -171,3 +171,12 @@ export async function updateUserController(req: Request, res: Response) {
         },
     });
 }
+
+export async function deleteUserController(req: Request, res: Response) {
+    await userService.deleteUser(req.user!.id);
+
+    res.status(200).json({
+        success: true,
+        message: "Usuário excluído com sucesso.",
+    });
+}

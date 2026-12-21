@@ -85,6 +85,7 @@ export default function FriendList({ search }: { search: string }) {
                     hasNewMessages={usersWithUnreadMessages.has(
                         friendship.friend.id,
                     )}
+                    isDeleted={!!friendship.friend.deletedAt}
                 />
             ))}
         </ul>

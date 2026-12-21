@@ -64,3 +64,23 @@ export async function updateUser({
 
     return result;
 }
+
+export async function deleteUser({
+    token
+}: { token: string }) {
+    const res = await fetch(`${env.VITE_API_URL}/users`, {
+        method: "DELETE",
+        headers: {
+            Authorization: "Bearer " + token,
+            "Content-Type": "application/json"
+        },
+    });
+
+    const result = await res.json();
+
+    if (!res.ok) {
+        throw new Error(result.message);
+    }
+
+    return result;
+}

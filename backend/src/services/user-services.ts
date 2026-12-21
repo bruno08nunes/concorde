@@ -147,4 +147,16 @@ export class UserService {
                 : undefined,
         });
     }
+
+    async deleteUser(id: number) {
+        const user = await this.userRepository.findById(id);
+
+        if (!user) {
+            throw new NotFound("Usuário não encontrado!");
+        }
+
+        await this.userRepository.delete(id);
+
+        usersOnline.delete(id);
+    }
 }

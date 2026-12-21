@@ -2,8 +2,11 @@ import { NextFunction, Request, Response } from "express";
 import { verifyJwt } from "../utils/jwt";
 import { env } from "../env";
 import { Unauthorized } from "../utils/errors/auth-errors";
+import PrismaUserRepository from "../repositories/prisma/prisma-user-repository";
 
-export const authMiddleware = (
+const userRepository = new PrismaUserRepository();
+
+export const authMiddleware = async (
     req: Request,
     _res: Response,
     next: NextFunction,
@@ -18,6 +21,12 @@ export const authMiddleware = (
     const decoded = verifyJwt(token, env.JWT_SECRET);
 
     if (!decoded || typeof decoded !== "object" || !("id" in decoded)) {
+        throw new Unauthorized();
+    }
+
+    const user = await userRepository.findById(decoded.id);
+
+    if (!user) {
         throw new Unauthorized();
     }
 

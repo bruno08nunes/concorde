@@ -11,6 +11,7 @@ export default class PrismaUserRepository implements IUserRepository {
         return prisma.user.findUnique({
             where: {
                 id,
+                deletedAt: null,
             },
             include: {
                 profilePicture: {
@@ -26,6 +27,7 @@ export default class PrismaUserRepository implements IUserRepository {
         return prisma.user.findUnique({
             where: {
                 email,
+                deletedAt: null,
             },
             include: {
                 profilePicture: {
@@ -130,9 +132,20 @@ export default class PrismaUserRepository implements IUserRepository {
 
     update(id: number, data: UserUpdateInput) {
         return prisma.user.update({
-            where: { id },
+            where: { id, deletedAt: null },
             data,
-            include: { profilePicture: true },
+        });
+    }
+
+    delete(id: number) {
+        return prisma.user.update({
+            where: {
+                id,
+                deletedAt: null,
+            },
+            data: {
+                deletedAt: new Date(),
+            },
         });
     }
 }

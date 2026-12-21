@@ -43,13 +43,21 @@ export default function MessagesPage() {
     useConversationRoom(friend?.id);
     useTitle(friend?.username ? "Conversa com " + friend.username : "Conversa");
 
+    const isFriendDeleted = friend?.deletedAt !== null;
+    const friendData = {
+        username: isFriendDeleted ? "Usuário Deletado" : friend.username,
+        profilePicture: isFriendDeleted
+            ? undefined
+            : friend?.profilePicture?.url,
+    };
+
     return (
         <>
             <MessagePageHeader
-                username={username!}
+                username={friendData.username}
                 isOnline={friend?.isOnline}
                 conversationId={friend?.id}
-                profilePictureUrl={friend?.profilePicture?.url}
+                profilePictureUrl={friendData.profilePicture}
             />
             <hr />
             {friend && (
@@ -60,7 +68,11 @@ export default function MessagesPage() {
                 />
             )}
             <hr />
-            <MessageForm friendId={friend?.id} />
+            { isFriendDeleted ? (
+                <div className="p-3 text-center">Impossível Mandar Mensagem</div>
+            ) : (
+                <MessageForm friendId={friend?.id} />
+            )}
         </>
     );
 }

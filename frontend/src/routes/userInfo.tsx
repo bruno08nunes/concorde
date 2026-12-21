@@ -54,7 +54,7 @@ export default function UserInfo() {
         );
     }
 
-    if (error || !user) {
+    if (error || !user || user.deletedAt) {
         return (
             <div className="flex justify-center p-5 h-full text-2xl">
                 <p>Erro ao encontrar usuário! Tente novamente mais tarde.</p>

@@ -8,6 +8,7 @@ interface UserListItemProps {
     baseURL: string;
     isOnline?: boolean;
     hasNewMessages?: boolean;
+    isDeleted?: boolean;
 }
 
 export default function UserListItem({
@@ -16,6 +17,7 @@ export default function UserListItem({
     baseURL,
     isOnline,
     hasNewMessages,
+    isDeleted,
 }: UserListItemProps) {
     return (
         <li>
@@ -25,10 +27,10 @@ export default function UserListItem({
             >
                 <div className="flex items-center gap-4">
                     <div className="relative">
-                        <ProfilePicture imgURL={imgURL} />
+                        <ProfilePicture imgURL={isDeleted ? null : imgURL} />
                         <UserOnlineIcon isOnline={isOnline} />
                     </div>
-                    <span className="text-xl">{name}</span>
+                    <span className="text-xl">{isDeleted ? "Usuário Deletado" : name}</span>
                 </div>
                 {hasNewMessages && (
                     <span className="w-3 h-3 rounded-full bg-indigo-600" />

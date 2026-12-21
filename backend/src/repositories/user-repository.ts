@@ -15,4 +15,5 @@ export interface IUserRepository {
     >;
     create(data: UserCreateInput): Promise<User>;
     update(id: number, data: UserUpdateInput): Promise<User>;
+    delete(id: number): Promise<User>;
 }

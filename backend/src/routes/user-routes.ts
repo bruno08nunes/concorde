@@ -6,6 +6,7 @@ import {
     registerController,
     searchUsersByUsername,
     updateUserController,
+    deleteUserController,
 } from "../controllers/user-controllers";
 import { authMiddleware } from "../middlewares/auth-middleware";
 
@@ -17,5 +18,6 @@ userRoutes.get("/users/:username", searchUsersByUsername);
 userRoutes.post("/auth/login", loginController);
 userRoutes.post("/auth/register", registerController);
 userRoutes.put("/users", authMiddleware, updateUserController);
+userRoutes.delete("/users", authMiddleware, deleteUserController);
 
 export default userRoutes;
