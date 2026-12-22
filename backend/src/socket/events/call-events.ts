@@ -8,6 +8,8 @@ export function registerCallEvents(io: Server, socket: Socket) {
         const callerId = socket.data.user.id;
         const caller = await userRepository.findById(callerId);
 
+        socket.data.callingId = receiverId;
+
         io.to(`user:${receiverId}`).emit("call:offer", {
             callerId: callerId,
             callerName: caller?.username,
@@ -18,6 +20,7 @@ export function registerCallEvents(io: Server, socket: Socket) {
     });
 
     socket.on("call:answer", ({ receiverId, answer }) => {
+        socket.data.callingId = receiverId;
         io.to(`user:${receiverId}`).emit("call:answer", {
             answer,
         });
@@ -35,6 +38,7 @@ export function registerCallEvents(io: Server, socket: Socket) {
 
     socket.on("call:end", ({ receiverId }) => {
         io.to(`user:${receiverId}`).emit("call:end");
+        socket.data.callingId = null;
     });
 
     socket.on("call:mute", ({ receiverId, muted }) => {

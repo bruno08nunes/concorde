@@ -11,6 +11,8 @@ export function registerPresenceEvents(io: Server, socket: Socket) {
         socket.to(currentConversation).emit("userStopTyping", {
             userId: socket.data.user.id,
         });
+        socket.to(`user:${socket.data.callingId}`).emit("call:end");
+        socket.to(userId).emit("call:end");
 
         const sockets = usersOnline.get(userId);
         if (!sockets) {
