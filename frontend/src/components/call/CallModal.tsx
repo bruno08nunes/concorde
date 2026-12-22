@@ -54,8 +54,6 @@ export default function CallModal() {
         audioRef.current.play();
     }, [callStatus]);
 
-    console.log(isRemoteCameraEnabled);
-
     return (
         <div
             className={

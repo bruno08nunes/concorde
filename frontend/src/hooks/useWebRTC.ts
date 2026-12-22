@@ -10,6 +10,7 @@ import {
     rejectCallSocket,
 } from "../lib/socket";
 import { useSocketEvent } from "./useSocketEvent";
+import { toast } from "sonner";
 
 type CallStatus = "idle" | "calling" | "receiving" | "connected";
 
@@ -157,11 +158,22 @@ export function useWebRTC() {
     }
 
     async function startCall(userId: number, hasVideo: boolean) {
+        try {
+            await startLocalStream(hasVideo);
+            setIsRemoteCameraEnabled(hasVideo);
+        } catch {
+            toast.error(
+                `Você precisa habilitar seu microfone ${hasVideo ? "e sua câmera " : ""}para fazer uma ligação.`,
+                {
+                    style: { color: "red" },
+                    position: "top-center",
+                },
+            );
+            return;
+        }
+
         setOtherUserId(userId);
         changeCallStatus("calling");
-
-        await startLocalStream(hasVideo);
-        setIsRemoteCameraEnabled(hasVideo);
 
         const peerConnection = await createPeerConnection(userId);
 
@@ -179,13 +191,21 @@ export function useWebRTC() {
     async function acceptCall() {
         if (!incomingCall) return;
 
-        const {
-            callerId,
-            offer,
-            callerName,
-            callerPicture,
-            isVideoCall,
-        } = incomingCall;
+        const { callerId, offer, callerName, callerPicture, isVideoCall } =
+            incomingCall;
+
+        try {
+            await startLocalStream(isVideoCall ?? false);
+        } catch {
+            toast.error(
+                `Você precisa habilitar seu microfone ${isVideoCall ? "e sua câmera " : ""}para fazer uma ligação.`,
+                {
+                    style: { color: "red" },
+                    position: "top-center",
+                },
+            );
+            return;
+        }
 
         setOtherUserId(callerId);
 
@@ -197,8 +217,6 @@ export function useWebRTC() {
         setIncomingCall(null);
 
         setIsRemoteCameraEnabled(isVideoCall ?? false);
-
-        await startLocalStream(isVideoCall ?? false);
 
         const peerConnection = await createPeerConnection(callerId);
 
@@ -498,7 +516,7 @@ export function useWebRTC() {
             });
 
             changeCallStatus("receiving");
-        }
+        },
     );
 
     // Recebe resposta da chamada.
@@ -518,7 +536,7 @@ export function useWebRTC() {
             pendingCandidatesRef.current = [];
 
             changeCallStatus("connected");
-        }
+        },
     );
 
     // Recebe candidatos ICE.
@@ -534,7 +552,7 @@ export function useWebRTC() {
             } else {
                 pendingCandidatesRef.current.push(candidate);
             }
-        }
+        },
     );
 
     useSocketEvent("call:reject", () => {
@@ -554,12 +572,9 @@ export function useWebRTC() {
     });
 
     // Recebe o estado de compartilhamento da outra pessoa.
-    useSocketEvent(
-        "call:screen-share",
-        ({ enabled }: { enabled: boolean }) => {
-            setIsRemoteScreenSharing(enabled);
-        }
-    );
+    useSocketEvent("call:screen-share", ({ enabled }: { enabled: boolean }) => {
+        setIsRemoteScreenSharing(enabled);
+    });
 
     return {
         localStreamRef,
