@@ -8,10 +8,12 @@ import Button from "../components/form/Button";
 import { sendFriendshipRequest } from "../api/friendships";
 import { toast } from "sonner";
 import useTitle from "../hooks/useTitle";
+import { useState } from "react";
 
 export default function UserInfo() {
     const { username } = useParams();
     const { token } = useAuthStore();
+    const [wasFriendRequestSend, setWasFriendRequestSend] = useState(false);
 
     const {
         data: user,
@@ -71,10 +73,13 @@ export default function UserInfo() {
         ),
         user: (
             <Button
-                onClick={() =>
-                    mutation.mutate({ receiverId: user.id, token: token! })
+                onClick={() => {
+                        setWasFriendRequestSend(true);
+                        mutation.mutate({ receiverId: user.id, token: token! })
+                    }
                 }
                 text="Adicionar Amigo"
+                disabled={wasFriendRequestSend}
             />
         ),
         you: <LinkButton to={"/"} text="Configurações" />,
