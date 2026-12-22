@@ -58,6 +58,7 @@ export default function MessagesPage() {
                 isOnline={friend?.isOnline}
                 conversationId={friend?.id}
                 profilePictureUrl={friendData.profilePicture}
+                isDeleted={isFriendDeleted}
             />
             <hr />
             {friend && (

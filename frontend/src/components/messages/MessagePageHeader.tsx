@@ -9,13 +9,15 @@ interface MessagePageHeaderProps {
     profilePictureUrl?: string;
     isOnline?: boolean;
     conversationId?: number;
+    isDeleted?: boolean;
 }
 
 export default function MessagePageHeader({
     username,
     profilePictureUrl,
     isOnline,
-    conversationId
+    conversationId,
+    isDeleted
 }: MessagePageHeaderProps) {
     return (
         <header className="flex items-center p-3 justify-between">
@@ -31,12 +33,16 @@ export default function MessagePageHeader({
                     </span>
                 </div>
             </span>
-            <div className="flex gap-3">
-                <StartCallButtons conversationId={conversationId!} user={{username, profilePictureUrl}} />
-                <IconButton>
-                    <LucideUserPlus2 />
-                </IconButton>
-            </div>
+            {
+                (!isDeleted) && (
+                    <div className="flex gap-3">
+                        <StartCallButtons conversationId={conversationId!} user={{username, profilePictureUrl}} />
+                        <IconButton>
+                            <LucideUserPlus2 />
+                        </IconButton>
+                    </div>
+                )
+            }
         </header>
     );
 }
