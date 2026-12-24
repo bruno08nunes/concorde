@@ -16,7 +16,7 @@ export default function Input({
     return (
         <div className="flex flex-col gap-2 grow">
             {label !== undefined && (
-                <label htmlFor={id} className="text-lavender-blush text-xl">
+                <label htmlFor={id} className="text-lavender-blush sm:text-xl">
                     {label}
                 </label>
             )}
@@ -24,7 +24,7 @@ export default function Input({
                 type={type}
                 id={id}
                 name={id}
-                className={`bg-white p-1.5 rounded-md border text-black ${errorMessage ? "text-red-600 decoration-wavy underline" : ""}`}
+                className={`bg-white sm:p-1.5 p-1 rounded-md border text-black ${errorMessage ? "text-red-600 decoration-wavy underline" : ""}`}
                 {...rest}
             />
             <p className="text-red-600">{errorMessage}</p>

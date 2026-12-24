@@ -57,9 +57,9 @@ function Register() {
         <div className="min-h-svh flex flex-col justify-center items-center gap-4 text-white">
             <form
                 onSubmit={handleSubmit((data) => mutation.mutate(data))}
-                className="flex flex-col p-8 gap-4 w-100 bg-slate- 700 border-indigo-600 border-4 rounded-2xl"
+                className="flex flex-col sm:p-8 px-8 gap-4 w-full max-w-100 border-indigo-600 sm:border-4 rounded-2xl"
             >
-                <h2 className="text-4xl text-center text-shadow-indigo-600 text-shadow-lg">
+                <h2 className="sm:text-4xl text-2xl text-center text-shadow-indigo-600 text-shadow-lg">
                     Cadastro
                 </h2>
                 <Input
