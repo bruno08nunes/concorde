@@ -13,7 +13,7 @@ export default function SidebarHeader({
     isFriendListActive,
 }: SidebarHeaderProps) {
     return (
-        <header className="flex gap-2">
+        <header className="flex gap-2 flex-wrap">
             <SearchInput onChange={(e) => setSearch(e.target.value)} />
             <ToggleButton condition={isFriendListActive} onClick={() => setIsFriendListActive(true)} text="Amigos" />
             <ToggleButton condition={!isFriendListActive} onClick={() => setIsFriendListActive(false)} text="Usuários" />

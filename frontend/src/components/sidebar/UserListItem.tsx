@@ -30,7 +30,7 @@ export default function UserListItem({
                         <ProfilePicture imgURL={isDeleted ? null : imgURL} />
                         <UserOnlineIcon isOnline={isOnline} />
                     </div>
-                    <span className="text-xl">{isDeleted ? "Usuário Deletado" : name}</span>
+                    <span className="md:text-xl text-lg">{isDeleted ? "Usuário Deletado" : name}</span>
                 </div>
                 {hasNewMessages && (
                     <span className="w-3 h-3 rounded-full bg-indigo-600" />
