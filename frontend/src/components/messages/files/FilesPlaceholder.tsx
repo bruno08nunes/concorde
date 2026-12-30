@@ -22,7 +22,7 @@ export default function FilesPlaceholder({ files }: { files: File[] }) {
     return (
         files.length > 0 && (
             <>
-                <div className="flex gap-3 justify-center flex-wrap px-10">
+                <div className="gap-3 justify-center flex-wrap px-10 sm:flex hidden">
                     {files.map((file) => (
                         <span key={file.lastModified}>
                             | {getFileSymbol(file.type)}
@@ -30,7 +30,7 @@ export default function FilesPlaceholder({ files }: { files: File[] }) {
                         </span>
                     ))}
                 </div>
-                <hr />
+                <hr className="sm:block hidden" />
             </>
         )
     );

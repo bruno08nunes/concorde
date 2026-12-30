@@ -49,4 +49,7 @@ function fileFilter(
 export const uploadFiles = multer({
     storage: storageFiles,
     fileFilter: fileFilter,
+    limits: {
+        files: 5,
+    },
 });

@@ -1,5 +1,6 @@
 import { Plus } from "lucide-react";
 import IconLabel from "../IconLabel";
+import { toast } from "sonner";
 
 export default function FileInput({
     setFiles,
@@ -13,17 +14,32 @@ export default function FileInput({
                 name="files"
                 id="files"
                 multiple
+                
                 className="hidden"
                 onChange={(e) => {
                     const newFiles = e.currentTarget.files
                         ? Array.from(e.currentTarget.files).filter(
                               (file) =>
-                                  file.type !== "application/octet-stream",
+                                  file.type.startsWith("video/") ||
+                                  file.type.startsWith("image/") ||
+                                  file.type.startsWith("audio/") ||
+                                  file.type.endsWith("pdf")
                           )
                         : null;
 
                     if (!newFiles || newFiles.length === 0) {
                         setFiles([]);
+                        return;
+                    }
+
+                    if (newFiles.length > 5) {
+                        setFiles(newFiles.filter((_, i) => i <= 4));
+                        toast("Limite de arquivos excedido!", {
+                            position: "top-center",
+                            style: {
+                                color: "red"
+                            }
+                        })
                         return;
                     }
 
