@@ -114,7 +114,7 @@ export default function ConfigPage() {
     };
 
     return (
-        <section className="flex flex-col gap-4 p-3 h-full overflow-auto">
+        <section className="flex flex-col lg:gap-4 gap-1 lg:p-3 p-1 h-full overflow-auto">
             <div className="fixed">
                 <Button onClick={handleLogout} text="Deslogar" />
             </div>
@@ -158,7 +158,7 @@ export default function ConfigPage() {
                             );
                         }
                     })}
-                    className="flex flex-col p-8 gap-4 w-[75%] rounded-2xl"
+                    className="flex flex-col lg:p-8 py-8 gap-4 w-[75%] rounded-2xl"
                 >
                     <h2 className="text-4xl text-center text-shadow-indigo-600 text-shadow-lg">
                         Editar Perfil
@@ -167,7 +167,7 @@ export default function ConfigPage() {
                         {...register("profilePicture")}
                         defaultProfilePictureUrl={user?.profilePicture?.url}
                     />
-                    <div className="flex gap-4">
+                    <div className="flex lg:flex-row flex-col gap-4">
                         <Input
                             type="text"
                             id="username"
@@ -191,7 +191,7 @@ export default function ConfigPage() {
                             defaultValue={user?.email}
                         />
                     </div>
-                    <div className="flex gap-4">
+                    <div className="flex lg:flex-row flex-col gap-4">
                         <Input
                             type="password"
                             id="password"

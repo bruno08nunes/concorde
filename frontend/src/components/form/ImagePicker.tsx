@@ -30,7 +30,7 @@ export default function ImagePicker({
     }
 
     return (
-        <div className="flex justify-center items-center gap-3">
+        <div className="flex lg:flex-row flex-col justify-center items-center lg:gap-3 gap-1">
             <div className="w-32 h-32 rounded-full overflow-hidden">
                 {preview ? (
                     <img
