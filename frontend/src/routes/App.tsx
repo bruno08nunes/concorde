@@ -19,8 +19,8 @@ function App() {
     }, [location.pathname]);
 
     return (
-        <div className="flex flex-col sm:flex-row p-3 h-dvh max-h-dvh gap-6 text-white overflow-hidden">
-            <div className="bg-slate-800 rounded-lg sm:hidden flex justify-between p-1 shrink-0">
+        <div className="flex flex-col md:flex-row p-3 h-dvh max-h-dvh gap-6 text-white overflow-hidden">
+            <div className="bg-slate-800 rounded-lg md:hidden flex justify-between p-1 shrink-0">
                 <IconButton onClick={() => setIsSidebarActiveInSmallScreen(true)}>
                     <ArrowLeftCircle />
                 </IconButton>

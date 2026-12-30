@@ -34,7 +34,7 @@ export default function Sidebar({ isActive, setIsActive }: SidebarProps) {
     }
 
     return (
-        <aside className={"bg-slate-800 rounded-lg p-4 sm:flex flex-col sm:gap-4 gap-2 sm:static inset-0 z-10 " + (isActive ? "flex fixed" : "hidden")}>
+        <aside className={"bg-slate-800 rounded-lg p-4 md:flex flex-col sm:gap-4 gap-2 sm:static inset-0 z-10 " + (isActive ? "flex fixed" : "hidden")}>
             <div className="sm:hidden flex items-center justify-between">
                 <IconButton onClick={() => setIsActive(false)}>
                     <X />
