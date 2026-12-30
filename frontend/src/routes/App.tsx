@@ -19,8 +19,8 @@ function App() {
     }, [location.pathname]);
 
     return (
-        <div className="flex sm:flex-row flex-col p-3 h-svh gap-6 text-white">
-            <div className="bg-slate-800 rounded-lg sm:hidden flex justify-between p-1">
+        <div className="flex flex-col sm:flex-row p-3 h-dvh max-h-dvh gap-6 text-white overflow-hidden">
+            <div className="bg-slate-800 rounded-lg sm:hidden flex justify-between p-1 shrink-0">
                 <IconButton onClick={() => setIsSidebarActiveInSmallScreen(true)}>
                     <ArrowLeftCircle />
                 </IconButton>
@@ -34,7 +34,7 @@ function App() {
                 </div>
             </div>
             <Sidebar isActive={isSidebarActiveInSmallScreen} setIsActive={setIsSidebarActiveInSmallScreen} />
-            <section className="flex-1 bg-slate-800 flex flex-col rounded-lg">
+            <section className="flex-1 min-h-0 min-w-0 bg-slate-800 flex flex-col rounded-lg overflow-y-auto">
                 <Outlet />
             </section>
             <Toaster />

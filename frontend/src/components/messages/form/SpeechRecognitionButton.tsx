@@ -88,7 +88,7 @@ export default function SpeechRecognitionButton({
             onClick={isRecording ? handleStopRecording : handleStartRecording}
             isActive={isRecording}
         >
-            <AudioLines />
+            <AudioLines className="size-5 sm:size-6" />
         </IconButton>
     );
 }

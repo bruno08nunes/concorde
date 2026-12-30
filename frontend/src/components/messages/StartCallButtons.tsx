@@ -20,7 +20,7 @@ export default function StartCallButtons({
                     startCall(conversationId, false);
                 }}
             >
-                <PhoneCall />
+                <PhoneCall className="sm:size-6 size-5" />
             </IconButton>
             <IconButton
                 onClick={() => {
@@ -28,7 +28,7 @@ export default function StartCallButtons({
                     startCall(conversationId, true);
                 }}
             >
-                <Video />
+                <Video className="sm:size-6 size-5" />
             </IconButton>
         </>
     );

@@ -90,7 +90,7 @@ export default function Messages({
 
     if (error) {
         return (
-            <div className="flex-1 text-center p-5 text-lg">
+            <div className="flex-1 text-center p-5 sm:text-lg">
                 🛑 Erro ao buscar mensagens
             </div>
         );
@@ -112,11 +112,11 @@ export default function Messages({
                 />
             )}
             {!hasNextPage && (
-                <div className="text-center text-lg">Início da Conversa</div>
+                <div className="text-center sm:text-lg">Início da Conversa</div>
             )}
             <Loader condition={isLoading || isFetchingNextPage} />
             {!hasMessages && (
-                <div className="text-center text-xl">
+                <div className="text-center sm:text-xl">
                     Nenhuma mensagem. Inicie a conversa.
                 </div>
             )}

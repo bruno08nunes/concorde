@@ -28,9 +28,9 @@ export default function RecordingAudio({
     return (
         <div className="flex-1 flex gap-4 items-center">
             <div className="p-1 bg-indigo-600 rounded-full">
-                <Mic className="animate-pulse text-white" />
+                <Mic className="animate-pulse text-white size-5 sm:size-6" />
             </div>
-            <div>
+            <div className="sm:text-base text-sm">
                 {hours > 0 && <span>{hours}:</span>}
                 <span>{minutes.toString().padStart(2, "0")}:</span>
                 <span>{seconds.toString().padStart(2, "0")}</span>

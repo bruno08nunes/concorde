@@ -25,9 +25,9 @@ export default function TextArea({
             ref={textareaRef}
             id="message"
             name="message"
-            className="flex-1 p-1 focus:outline-0 overflow-y-auto max-h-48 resize-none h-9.5 custom-scrollbar"
+            className="flex-1 p-1 focus:outline-0 overflow-y-auto max-h-48 resize-none h-9.5 custom-scrollbar sm:text-base text-sm"
             onInput={onInput}
-            placeholder="Digite uma mensagem..."
+            placeholder="Digite..."
             rows={1}
             onKeyDown={onKeyDown}
             value={value}

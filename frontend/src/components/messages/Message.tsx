@@ -19,7 +19,7 @@ export default function Message({
 }: MessageProps) {
     return (
         <div
-            className={`w-fit p-3 px-4 rounded-3xl max-w-150 wrap-anywhere ${isOwnMessage ? "bg-indigo-700 rounded-br-none self-end" : "bg-slate-700 rounded-bl-none"}`}
+            className={`w-fit text-sm sm:text-base p-3 px-4 rounded-3xl max-w-150 wrap-anywhere ${isOwnMessage ? "bg-indigo-700 rounded-br-none self-end ml-[10%]" : "bg-slate-700 rounded-bl-none mr-[10%]"}`}
         >
             {!!name && (
                 <>

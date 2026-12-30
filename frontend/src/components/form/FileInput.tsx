@@ -30,7 +30,7 @@ export default function FileInput({
                     setFiles(newFiles);
                 }}
             />
-            <Plus />
+            <Plus className="size-5 sm:size-6" />
         </IconLabel>
     );
 }

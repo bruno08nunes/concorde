@@ -20,14 +20,14 @@ export default function MessagePageHeader({
     isDeleted
 }: MessagePageHeaderProps) {
     return (
-        <header className="flex items-center p-3 justify-between">
-            <span className="flex items-center gap-4">
+        <header className="flex items-center sm:p-3 px-1 py-2 justify-between flex-wrap-reverse">
+            <span className="flex items-center sm:gap-4 gap-2">
                 <div className="relative">
                     <ProfilePicture imgURL={profilePictureUrl ?? null} />
                     <UserOnlineIcon isOnline={isOnline} />
                 </div>
                 <div className="flex flex-col">
-                    <span className="text-xl flex-1">{username}</span>
+                    <span className="sm:text-xl text-sm flex-1">{username}</span>
                     <span className="text-xs text-gray-300">
                         {isOnline ? "Online" : "Offline"}
                     </span>
@@ -35,10 +35,10 @@ export default function MessagePageHeader({
             </span>
             {
                 (!isDeleted) && (
-                    <div className="flex gap-3">
+                    <div className="flex sm:gap-3">
                         <StartCallButtons conversationId={conversationId!} user={{username, profilePictureUrl}} />
                         <IconButton>
-                            <LucideUserPlus2 />
+                            <LucideUserPlus2 className="sm:size-6 size-5" />
                         </IconButton>
                     </div>
                 )

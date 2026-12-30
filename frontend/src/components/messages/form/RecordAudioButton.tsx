@@ -133,26 +133,26 @@ export default function RecordAudioButton({
         <>
             {showDeleteAudioButton && (
                 <IconButton onClick={handleDeleteRecording}>
-                    <Trash2 />
+                    <Trash2 className="size-5 sm:size-6" />
                 </IconButton>
             )}
             {showStopAudioButton && (
                 <IconButton onClick={handlePauseRecording}>
-                    <StopCircle />
+                    <StopCircle className="size-5 sm:size-6" />
                 </IconButton>
             )}
             {showResumeAudioButton && (
                 <IconButton onClick={handleResumeRecording}>
-                    <PlayCircle />
+                    <PlayCircle className="size-5 sm:size-6" />
                 </IconButton>
             )}
             {recordingStatus !== "stopped" ? (
                 <IconButton onClick={handleStopRecording}>
-                    <ChevronRight />
+                    <ChevronRight className="size-5 sm:size-6" />
                 </IconButton>
             ) : (
                 <IconButton onClick={handleStartRecording}>
-                    <Mic />
+                    <Mic className="size-5 sm:size-6" />
                 </IconButton>
             )}
         </>
